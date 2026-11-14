@@ -6,7 +6,7 @@
 
 ## O que é
 
-Um prompt estruturado para analisar feedbacks de clientes bancários e transformar texto solto em um relatório curto de CX: temas recorrentes, sentimento por tema, evidências citadas e uma lista priorizada de ações. O repositório é de documentação — não há código, script ou dependência; o entregável é o prompt e o método de uso.
+Um prompt estruturado para analisar feedbacks de clientes bancários e transformar texto solto em um relatório curto de CX: temas recorrentes, sentimento por tema, evidências citadas e uma lista priorizada de ações. O repositório é de documentação, não há código, script ou dependência; o entregável é o prompt e o método de uso.
 
 ## Status
 
@@ -14,12 +14,12 @@ Concluído como artefato de texto. O prompt está publicado neste README e pode 
 
 ## Funcionalidades
 
-- **Estrutura de saída fixa**: resumo executivo, temas com volume e sentimento, evidências literais e prioridades.
-- **Classificação por tema e sentimento**: cada feedback recebe tema, polaridade e urgência.
-- **Rastreabilidade**: toda conclusão cita o trecho do feedback que a sustenta.
-- **Priorização por impacto × esforço**: a lista final sai ordenada, não em ordem de aparição.
-- **Guardrails**: o prompt proíbe inventar números, proíbe generalizar a partir de um caso único e exige marcar o que não está no material.
-- **Formato de entrada tolerante**: comentários de app store, pesquisa NPS, e-mail, chat ou planilha colada como texto.
+- Estrutura de saída fixa: resumo executivo, temas com volume e sentimento, evidências literais e prioridades.
+- Classificação por tema e sentimento: cada feedback recebe tema, polaridade e urgência.
+- Rastreabilidade: toda conclusão cita o trecho do feedback que a sustenta.
+- Priorização por impacto × esforço: a lista final sai ordenada, não em ordem de aparição.
+- Guardrails: o prompt proíbe inventar números, proíbe generalizar a partir de um caso único e exige marcar o que não está no material.
+- Formato de entrada tolerante: comentários de app store, pesquisa NPS, e-mail, chat ou planilha colada como texto.
 
 ## Arquitetura
 
@@ -73,7 +73,7 @@ Feedbacks:
 
 ## Estrutura do repositório
 
-```
+```text
 prompt-analise-feedbacks-bancarios-dio/
 ├── README.md      # prompt + método de uso (pt-BR)
 ├── README.en.md   # versão em inglês
@@ -98,11 +98,11 @@ Não há testes automatizados. A checagem possível é de consistência da saíd
 
 ## Decisões técnicas e trade-offs
 
-- **Prompt em vez de pipeline**: não exige código, roda em qualquer assistente e é fácil de revisar; em troca, o resultado varia entre modelos e execuções.
-- **Evidência obrigatória**: reduz alucinação e facilita conferência; em troca, deixa a saída mais longa.
-- **Priorização por impacto × esforço**: é acionável para produto e suporte; em troca, depende de julgamento e não de dados quantitativos.
-- **Sem escala numérica de sentimento**: positivo/negativo/neutro é estável entre modelos; uma escala de 1 a 5 varia mais.
-- **Sem dados de exemplo versionados**: evita publicar feedback real de cliente; em troca, quem chega ao repositório não consegue testar sem montar o próprio lote.
+- Prompt em vez de pipeline: não exige código, roda em qualquer assistente e é fácil de revisar; em troca, o resultado varia entre modelos e execuções.
+- Evidência obrigatória: reduz alucinação e facilita conferência; em troca, deixa a saída mais longa.
+- Priorização por impacto × esforço: é acionável para produto e suporte; em troca, depende de julgamento e não de dados quantitativos.
+- Sem escala numérica de sentimento: positivo/negativo/neutro é estável entre modelos; uma escala de 1 a 5 varia mais.
+- Sem dados de exemplo versionados: evita publicar feedback real de cliente; em troca, quem chega ao repositório não consegue testar sem montar o próprio lote.
 
 ## Limitações conhecidas e roadmap
 

@@ -6,7 +6,7 @@
 
 ## What it is
 
-A structured prompt for analysing bank customer feedback and turning loose text into a short CX report: recurring themes, sentiment per theme, quoted evidence and a prioritised action list. This is a documentation repository — there is no code, script or dependency; the deliverable is the prompt and the method for using it.
+A structured prompt for analysing bank customer feedback and turning loose text into a short CX report: recurring themes, sentiment per theme, quoted evidence and a prioritised action list. This is a documentation repository, there is no code, script or dependency; the deliverable is the prompt and the method for using it.
 
 ## Status
 
@@ -14,12 +14,12 @@ Complete as a text artefact. The prompt is published in this README and can be c
 
 ## Features
 
-- **Fixed output structure**: executive summary, themes with volume and sentiment, literal evidence and priorities.
-- **Theme and sentiment classification**: each feedback item gets a theme, a polarity and an urgency.
-- **Traceability**: every conclusion quotes the feedback excerpt that supports it.
-- **Impact × effort prioritisation**: the final list is ordered by what matters, not by order of appearance.
-- **Guardrails**: the prompt forbids inventing numbers, forbids generalising from a single case and requires flagging what the material does not contain.
-- **Tolerant input**: app store reviews, NPS surveys, e-mail, chat transcripts or a spreadsheet pasted as text.
+- Fixed output structure: executive summary, themes with volume and sentiment, literal evidence and priorities.
+- Theme and sentiment classification: each feedback item gets a theme, a polarity and an urgency.
+- Traceability: every conclusion quotes the feedback excerpt that supports it.
+- Impact × effort prioritisation: the final list is ordered by what matters, not by order of appearance.
+- Guardrails: the prompt forbids inventing numbers, forbids generalising from a single case and requires flagging what the material does not contain.
+- Tolerant input: app store reviews, NPS surveys, e-mail, chat transcripts or a spreadsheet pasted as text.
 
 ## Architecture
 
@@ -73,7 +73,7 @@ Feedback:
 
 ## Repository structure
 
-```
+```text
 prompt-analise-feedbacks-bancarios-dio/
 ├── README.md      # Portuguese version
 ├── README.en.md   # prompt + usage method (this file)
@@ -98,11 +98,11 @@ There are no automated tests. The available check is output consistency: run the
 
 ## Technical decisions and trade-offs
 
-- **Prompt instead of a pipeline**: no code required, runs in any assistant and is easy to review; in exchange, results vary between models and runs.
-- **Mandatory evidence**: reduces hallucination and makes checking easy; in exchange, the output gets longer.
-- **Impact × effort prioritisation**: actionable for product and support; in exchange, it relies on judgement rather than quantitative data.
-- **No numeric sentiment scale**: positive/negative/neutral is more stable across models; a 1-to-5 scale varies more.
-- **No sample data committed**: avoids publishing real customer feedback; in exchange, newcomers cannot test without building their own batch.
+- Prompt instead of a pipeline: no code required, runs in any assistant and is easy to review; in exchange, results vary between models and runs.
+- Mandatory evidence: reduces hallucination and makes checking easy; in exchange, the output gets longer.
+- Impact × effort prioritisation: actionable for product and support; in exchange, it relies on judgement rather than quantitative data.
+- No numeric sentiment scale: positive/negative/neutral is more stable across models; a 1-to-5 scale varies more.
+- No sample data committed: avoids publishing real customer feedback; in exchange, newcomers cannot test without building their own batch.
 
 ## Known limitations and roadmap
 
